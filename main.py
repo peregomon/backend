@@ -3,12 +3,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-DATA_FILE = Path(__file__).parent / "data.txt"
+DATA_DIR = Path("/app/data")
+DATA_FILE = DATA_DIR / "data.txt"
+
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 app = FastAPI(title="Backend")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["*"],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
